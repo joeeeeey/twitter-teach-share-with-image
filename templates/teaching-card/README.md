@@ -10,7 +10,6 @@ This design system was created from a hand-drawn imagegen reference. It keeps th
 - `card.css`: design tokens and reusable components.
 - `card.js`: language toggle helper.
 - `DESIGN-NOTES.md`: design rationale from the design handoff.
-- `screenshots/`: reference previews and the source imagegen reference.
 
 ## Use It
 
@@ -45,4 +44,3 @@ Use `--lang en` for English.
 ## Font Notes
 
 The sample loads Google Fonts and LXGW WenKai from CDNs. If those are unavailable, the CSS falls back to local CJK/system fonts. For final publishing, visually inspect the rendered PNG.
-

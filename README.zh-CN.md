@@ -119,7 +119,6 @@ templates/teaching-card/
   card.css
   card.js
   DESIGN-NOTES.md
-  screenshots/
 ```
 
 它的目标是保留手绘技术解释图的温暖质感，同时所有文字都是真实 DOM 文本，适合长文档、命令、URL、代码、表格等需要准确渲染的内容。
@@ -250,9 +249,6 @@ twitter-teach-share-with-image/
   references/
     design-handoff.md
     visual-strategy.md
-  examples/
-    task-workspace.md
-    task-workspace-card/
 ```
 
 ## 注意

@@ -4,3 +4,16 @@ __pycache__/
 .venv/
 node_modules/
 
+# Generated post/artifact bundles should live under /tmp, not in this skill repo.
+twitter-teach-share-*/
+artifacts/
+outputs/
+examples/
+screenshots/
+
+# Generated social images are large and usually project-specific.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif

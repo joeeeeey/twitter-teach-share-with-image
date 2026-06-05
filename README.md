@@ -109,7 +109,6 @@ templates/teaching-card/
   card.css
   card.js
   DESIGN-NOTES.md
-  screenshots/
 ```
 
 It keeps the same warm technical-explainer feel while using real selectable DOM text, so commands, URLs, and long sections render exactly.
@@ -244,9 +243,6 @@ twitter-teach-share-with-image/
   references/
     design-handoff.md
     visual-strategy.md
-  examples/
-    task-workspace.md
-    task-workspace-card/
 ```
 
 ## Notes

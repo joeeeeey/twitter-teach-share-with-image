@@ -2,14 +2,13 @@
 
 A reusable HTML/CSS system for technical X/Twitter teaching posters. Hand-drawn
 educational feel, but **all text lives in real selectable DOM** and renders exactly
-(no text baked into images). First card faithfully rebuilds the *Task Workspace*
-reference poster.
+(no text baked into images). The bundled `card.html` is a generic starter poster,
+not a project-specific example.
 
 ## Files
 - `card.html` — the poster (1024px wide, one long vertical image).
 - `card.css` — tokens + components.
 - `card.js` — i18n toggle (ZH default, EN in `data-en`).
-- `screenshots/` — exported PNG previews.
 
 ## Internationalization
 Every translatable element carries `data-i18n="key"` and `data-en="…"`. The authored
