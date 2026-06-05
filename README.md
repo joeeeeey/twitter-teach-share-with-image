@@ -101,6 +101,19 @@ Image generation is usually better for warm, memorable explainers.
 
 HTML is better when the source material is long, precise, or text-heavy. If your post is based on a long design doc or README, the skill should not force it through imagegen. It should produce a stable long-form HTML card and render it to an image.
 
+This repo includes a built-in teaching-card design system generated from a hand-drawn imagegen reference:
+
+```text
+templates/teaching-card/
+  card.html
+  card.css
+  card.js
+  DESIGN-NOTES.md
+  screenshots/
+```
+
+It keeps the same warm technical-explainer feel while using real selectable DOM text, so commands, URLs, and long sections render exactly.
+
 ## Install As An AI Skill
 
 Install directly from GitHub:
@@ -188,13 +201,20 @@ Posting is public communication, so the skill should always ask before the final
 
 ## Rendering HTML Cards
 
-This repo includes a small renderer wrapper:
+Start from the built-in design system:
+
+```bash
+python3 scripts/scaffold_teaching_card.py \
+  --output-dir /tmp/twitter-teach-share-demo/card
+```
+
+Edit the generated `card.html`, then render the poster:
 
 ```bash
 python3 scripts/render_html_card.py \
-  --html /tmp/twitter-teach-share-demo/card.html \
-  --output /tmp/twitter-teach-share-demo/card.png \
-  --width 1024
+  --html /tmp/twitter-teach-share-demo/card/card.html \
+  --output /tmp/twitter-teach-share-demo/final.png \
+  --lang zh
 ```
 
 It uses Playwright when available. Install Playwright in your environment if you want local HTML rendering:
@@ -204,7 +224,9 @@ python3 -m pip install playwright
 python3 -m playwright install chromium
 ```
 
-The renderer is intentionally separate from the design system. You can hand a reference image and design goal to a design agent, review the resulting HTML style, then use this skill to render and publish consistently.
+The renderer captures `#poster` by default so browser controls and language toggles are not included in the final image.
+
+The current design system was built by handing a reference image and design goal to a design agent. You can repeat that process for a new style, review the resulting HTML, and then use this skill to render and publish consistently.
 
 ## Repository Structure
 
@@ -216,11 +238,15 @@ twitter-teach-share-with-image/
   scripts/
     prepare_x_post.py
     render_html_card.py
+    scaffold_teaching_card.py
+  templates/
+    teaching-card/
   references/
     design-handoff.md
     visual-strategy.md
   examples/
     task-workspace.md
+    task-workspace-card/
 ```
 
 ## Notes
@@ -228,4 +254,3 @@ twitter-teach-share-with-image/
 This is not an auto-posting bot. It is a communication workflow skill.
 
 If you add an API/cookie publisher, keep credentials outside the repo and confirm before public posting.
-

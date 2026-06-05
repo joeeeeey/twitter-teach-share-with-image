@@ -27,7 +27,7 @@ visual strategy
         |
         +-- short concept: imagegen / GPT Image style infographic
         |
-        +-- long or text-heavy concept: HTML card rendered to image
+        +-- long or text-heavy concept: built-in HTML teaching-card system
         |
         v
 publish-ready artifacts
@@ -147,12 +147,32 @@ HTML card guidance:
 
 - fixed-width vertical canvas, usually `1024px` wide,
 - long enough for content; do not cram,
-- clear hierarchy: hook, root cause, mechanism, workflow, takeaway,
-- consistent design system across cards,
+- use the built-in `templates/teaching-card/` design system when possible,
+- clear hierarchy: hook, root cause, mechanism, workflow, code/commands, takeaway,
 - large readable text,
 - no tiny dense paragraphs,
 - no overlapping text,
 - render to PNG and visually inspect before use.
+
+To start an HTML card from the bundled design system:
+
+```bash
+python3 /path/to/twitter-teach-share-with-image/scripts/scaffold_teaching_card.py \
+  --output-dir /tmp/twitter-teach-share-YYYYMMDD-short-slug/card
+```
+
+Edit the generated `card.html`, keeping the component classes from `card.css`.
+
+Render the exact poster element:
+
+```bash
+python3 /path/to/twitter-teach-share-with-image/scripts/render_html_card.py \
+  --html /tmp/twitter-teach-share-YYYYMMDD-short-slug/card/card.html \
+  --output /tmp/twitter-teach-share-YYYYMMDD-short-slug/final.png \
+  --lang zh
+```
+
+For English cards, use `--lang en`.
 
 ## Step 4: Save Artifacts
 
@@ -168,7 +188,8 @@ Save:
 - `tweet-variants.md`
 - `image-prompt.txt`
 - `imagegen.png` or `final.png`
-- `card.html` and `card.png` if HTML is used
+- `card/` with `card.html`, `card.css`, and `card.js` if HTML is used
+- `card.png` or `final.png`
 - `publish-notes.md`
 
 ## Step 5: Prepare Browser Publishing
@@ -233,7 +254,7 @@ Before publishing:
 - Final image is selected intentionally.
 - Image text is readable.
 - Long docs use HTML when exact text matters.
+- HTML cards use the built-in teaching-card system unless there is a better user-provided design.
 - Composer shows the image preview.
 - Current account is correct.
 - Final publish confirmation has been received.
-

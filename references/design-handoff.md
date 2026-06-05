@@ -4,7 +4,15 @@ Use this when handing the HTML card design system work to a design agent.
 
 ## Goal
 
-Create an HTML/CSS visual system for technical X/Twitter teaching posters that feels consistent with a warm hand-drawn imagegen explainer, while keeping text exact and readable.
+Create or modify an HTML/CSS visual system for technical X/Twitter teaching posters that feels consistent with a warm hand-drawn imagegen explainer, while keeping text exact and readable.
+
+The current bundled baseline lives in:
+
+```text
+templates/teaching-card/
+```
+
+Prefer extending that system before inventing a new one.
 
 ## Inputs To Provide
 
@@ -38,4 +46,3 @@ Create an HTML/CSS visual system for technical X/Twitter teaching posters that f
 - Are code/commands/URLs exact?
 - Does the long layout breathe instead of cramming?
 - Does it feel related to the imagegen reference without copying errors?
-

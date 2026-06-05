@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Workspace · 教学卡片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Permanent+Marker&family=Patrick+Hand&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+<link rel="stylesheet" href="../../templates/teaching-card/card.css">
+</head>
+<body class="lang-zh">
+
+<!-- ================= hidden SVG defs: rough filter + doodle sprite ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+    </filter>
+  </defs>
+
+  <!-- robot waving -->
+  <symbol id="d-robot" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="30" width="50" height="42" rx="12" fill="#cfe3f4"/>
+      <circle cx="38" cy="50" r="6" fill="#2c2823"/><circle cx="58" cy="50" r="6" fill="#2c2823"/>
+      <path d="M40 62 q7 5 14 0"/>
+      <line x1="47" y1="22" x2="47" y2="30"/><circle cx="47" cy="19" r="3.5" fill="#ef6c2e"/>
+      <line x1="22" y1="46" x2="14" y2="42"/><line x1="72" y1="46" x2="84" y2="54"/>
+      <path d="M84 54 l4 -8" /><rect x="34" y="72" width="26" height="8" rx="4" fill="#cfe3f4"/>
+    </g>
+  </symbol>
+
+  <!-- speech dots -->
+  <symbol id="d-dots" viewBox="0 0 100 60">
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M14 8 h60 a10 10 0 0 1 10 10 v14 a10 10 0 0 1 -10 10 H40 l-12 12 v-12 H14 a10 10 0 0 1 -10 -10 V18 a10 10 0 0 1 10 -10 z" fill="#fff"/>
+    </g>
+    <g fill="#2c2823"><circle cx="30" cy="25" r="4"/><circle cx="44" cy="25" r="4"/><circle cx="58" cy="25" r="4"/></g>
+  </symbol>
+
+  <!-- laptop -->
+  <symbol id="d-laptop" viewBox="0 0 100 80">
+    <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round">
+      <rect x="20" y="10" width="60" height="42" rx="5" fill="#2c2823"/>
+      <text x="29" y="38" font-family="JetBrains Mono, monospace" font-size="18" fill="#7ee08a" stroke="none">$_</text>
+      <path d="M10 64 h80 l-6 -12 H16 z" fill="#d8d2c2"/>
+      <line x1="40" y1="64" x2="60" y2="64"/>
+    </g>
+  </symbol>
+
+  <!-- git branch -->
+  <symbol id="d-git" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      <line x1="22" y1="16" x2="22" y2="84"/>
+      <path d="M22 40 q0 -16 26 -22"/><path d="M22 64 q0 16 26 22"/>
+      <circle cx="22" cy="16" r="8" fill="#c9a6e0"/>
+      <circle cx="56" cy="14" r="8" fill="#f5c542"/>
+      <circle cx="56" cy="90" r="8" fill="#7ec97e"/>
+    </g>
+  </symbol>
+
+  <!-- folder -->
+  <symbol id="d-folder" viewBox="0 0 100 80">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M12 24 h22 l8 8 h34 a6 6 0 0 1 6 6 v28 a6 6 0 0 1 -6 6 H18 a6 6 0 0 1 -6 -6 V24z" fill="#f3c64a"/>
+    </g>
+  </symbol>
+
+  <!-- thinking person -->
+  <symbol id="d-think" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+      <circle cx="48" cy="34" r="18" fill="#cfe3f4"/>
+      <path d="M22 84 q0 -22 26 -22 q26 0 26 22" fill="#9fc3e6"/>
+      <path d="M30 84 v-12"/><path d="M66 84 v-12"/>
+      <path d="M62 52 q12 4 12 -6" />
+      <circle cx="80" cy="40" r="3"/><circle cx="86" cy="30" r="4.5"/>
+    </g>
+  </symbol>
+
+  <!-- clipboard check -->
+  <symbol id="d-clip" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+      <rect x="22" y="18" width="56" height="68" rx="8" fill="#fff"/>
+      <rect x="40" y="12" width="20" height="12" rx="4" fill="#d8d2c2"/>
+      <path d="M34 38 l6 6 l10 -12" stroke="#6fae63"/>
+      <path d="M34 58 l6 6 l10 -12" stroke="#6fae63"/>
+      <line x1="58" y1="40" x2="70" y2="40"/><line x1="58" y1="60" x2="70" y2="60"/>
+    </g>
+  </symbol>
+
+  <!-- lightbulb -->
+  <symbol id="d-bulb" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M50 18 a24 24 0 0 1 16 42 q-4 4 -4 10 H38 q0 -6 -4 -10 a24 24 0 0 1 16 -42z" fill="#f7d94e"/>
+      <line x1="40" y1="78" x2="60" y2="78"/><line x1="43" y1="86" x2="57" y2="86"/>
+      <line x1="50" y1="6" x2="50" y2="0" opacity="0"/>
+    </g>
+  </symbol>
+
+  <!-- rocket -->
+  <symbol id="d-rocket" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+      <path d="M58 12 q22 8 22 38 l-14 14 -20 0 -8 -8 q-4 -30 20 -44z" fill="#fff"/>
+      <circle cx="58" cy="40" r="8" fill="#7fb6e8"/>
+      <path d="M40 56 l-16 6 12 4 z" fill="#ef6c2e"/>
+      <path d="M66 64 l4 16 8 -10 z" fill="#ef6c2e"/>
+      <path d="M44 70 q-6 8 -2 18 q8 -2 10 -10" fill="#f7a23b"/>
+    </g>
+  </symbol>
+
+  <!-- icons (40px) -->
+  <symbol id="ic-home" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 22 L24 10 L38 22"/><path d="M14 22 V38 H34 V22"/><rect x="20" y="28" width="8" height="10"/></g></symbol>
+  <symbol id="ic-term" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="8" y="10" width="32" height="28" rx="4"/><path d="M15 20 l6 5 -6 5"/><line x1="26" y1="30" x2="33" y2="30"/></g></symbol>
+  <symbol id="ic-doc" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M14 8 h14 l8 8 v24 H14 z"/><path d="M28 8 v8 h8"/><line x1="19" y1="24" x2="31" y2="24"/><line x1="19" y1="30" x2="31" y2="30"/></g></symbol>
+  <symbol id="ic-gear" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 8 v5 M24 35 v5 M8 24 h5 M35 24 h5 M13 13 l4 4 M31 31 l4 4 M35 13 l-4 4 M17 31 l-4 4"/></g></symbol>
+  <symbol id="ic-graph" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="14" cy="14" r="4"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="24" r="4"/><path d="M14 18 v12 M17 15 l14 7 M17 33 l14 -7"/></g></symbol>
+  <symbol id="ic-md" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="14" width="32" height="20" rx="4"/><path d="M13 30 V18 l5 6 5 -6 V30"/><path d="M30 18 V30 M30 30 l4 -5 M30 30 l-4 -5" /></g></symbol>
+  <symbol id="ic-cal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="9" y="12" width="30" height="28" rx="4"/><line x1="9" y1="20" x2="39" y2="20"/><line x1="17" y1="8" x2="17" y2="15"/><line x1="31" y1="8" x2="31" y2="15"/></g></symbol>
+  <symbol id="ic-target" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="1.5" fill="currentColor"/></g></symbol>
+  <symbol id="ic-people" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="18" cy="18" r="6"/><circle cx="32" cy="20" r="5"/><path d="M8 38 q0 -10 10 -10 q10 0 10 10"/><path d="M28 30 q9 -2 12 8"/></g></symbol>
+  <symbol id="ic-robot" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="12" y="16" width="24" height="20" rx="6"/><circle cx="19" cy="26" r="2.6" fill="currentColor"/><circle cx="29" cy="26" r="2.6" fill="currentColor"/><line x1="24" y1="10" x2="24" y2="16"/><circle cx="24" cy="9" r="2"/></g></symbol>
+
+  <!-- check tick -->
+  <symbol id="d-check" viewBox="0 0 40 40"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="32" height="32" rx="7" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M11 20 l6 7 13 -15" stroke="#3f8fcf" stroke-width="3.6"/></g></symbol>
+
+  <!-- waves + boat -->
+  <symbol id="d-waves" viewBox="0 0 200 70">
+    <g fill="none" stroke="#5f9bd4" stroke-width="3" stroke-linecap="round">
+      <path d="M6 40 q12 -12 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+      <path d="M6 54 q12 -12 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+      <path d="M108 34 l8 -18 12 18z" fill="#fff"/><line x1="116" y1="16" x2="116" y2="34"/>
+      <path d="M98 34 h36 l-6 8 H104z" fill="#df8a62" stroke="#c8501c"/>
+    </g>
+  </symbol>
+
+  <!-- star + sparkle + arrows -->
+  <symbol id="d-star" viewBox="0 0 40 40"><path d="M20 3 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#f7d94e" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="d-spark" viewBox="0 0 40 40"><path d="M20 2 l4 14 14 4 -14 4 -4 14 -4 -14 -14 -4 14 -4z" fill="#ef6c2e" stroke="none"/></symbol>
+  <symbol id="d-adown" viewBox="0 0 30 40"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 V32"/><path d="M6 23 l9 11 9 -11"/></g></symbol>
+  <symbol id="d-acurve" viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 8 q-30 4 -34 38"/><path d="M5 36 l9 12 11 -8"/></g></symbol>
+  <symbol id="d-check-big" viewBox="0 0 60 60"><path d="M10 32 l13 15 28 -34" fill="none" stroke="#6fae63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ================= controls ================= -->
+<div class="controls">
+  <span class="hint">Language</span>
+  <div class="seg">
+    <button data-lang="zh" class="active">中文</button>
+    <button data-lang="en">EN</button>
+  </div>
+</div>
+
+<!-- ============================ POSTER ============================ -->
+<div class="poster" id="poster">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <svg class="doodle" width="118" height="80" viewBox="0 0 100 60" style="overflow:visible"><use href="#d-dots" x="44" y="-4" width="56" height="34"/><use href="#d-robot" width="64" height="64" x="0" y="-2"/></svg>
+      <svg class="doodle" width="132" height="100" viewBox="0 0 100 80"><use href="#d-laptop" width="100" height="80"/></svg>
+    </div>
+
+    <div class="header-mid">
+      <h1 class="headline" data-i18n="title" data-en="Why do AI agents lose the plot on long tasks?">AI 代理做长任务，为什么总是越聊越乱？</h1>
+      <span class="subtitle-pill" data-i18n="subtitle" data-en="A repo-level Task Workspace workflow">一个 repo-level 的 Task Workspace 工作法</span>
+    </div>
+
+    <div class="header-right">
+      <div class="gitwrap">
+        <svg class="doodle" width="74" height="80" viewBox="0 0 100 100"><use href="#d-git" width="100" height="100"/></svg>
+        <div class="git-labels">
+          <div class="mono">main</div>
+          <div class="mono" data-i18n="git_feat" data-en="feature/<br>awesome">feature/<br>awesome</div>
+          <div class="mono">fix/bug</div>
+        </div>
+      </div>
+      <svg class="doodle" width="54" height="40" viewBox="0 0 100 80"><use href="#d-folder" width="100" height="80"/></svg>
+      <svg class="doodle" width="20" height="26" viewBox="0 0 30 40"><use href="#d-adown" width="30" height="40"/></svg>
+      <span class="subtitle-pill" style="padding:5px 14px;font-size:18px;display:flex;align-items:center;gap:8px"><svg width="30" height="22" viewBox="0 0 100 80"><use href="#d-folder" width="100" height="80"/></svg><span class="mono" style="font-family:var(--f-mono)">worktree</span></span>
+    </div>
+  </header>
+
+  <!-- ROW: Q / A -->
+  <div class="row qa">
+    <section class="block peach bubble">
+      <div class="sec-head"><span class="sec-num">1</span><h2 class="sec-title" data-i18n="q_h" data-en="Q:">1. Q:</h2></div>
+      <p class="body-text" data-i18n="q1" data-en="I discuss requirements in the repo, open branches, even tweak a little code.">我在 repo 里讨论需求、开了分支、甚至改了一点代码。</p>
+      <p class="body-text" data-i18n="q2" data-en="But once a new session takes over —">但新 session 接手后，</p>
+      <p class="body-text" data-i18n="q3" data-en="it forgets the goal, re-analyzes, and edits the wrong directory.">经常忘目标、重复分析、改错目录。</p>
+      <svg class="doodle" style="position:absolute;right:14px;bottom:8px" width="86" height="86" viewBox="0 0 100 100"><use href="#d-think" width="100" height="100"/></svg>
+      <svg class="doodle" style="position:absolute;right:104px;top:14px;color:#c8501c" width="24" height="24" viewBox="0 0 40 40"><use href="#d-spark" width="40" height="40"/></svg>
+    </section>
+
+    <section class="block blue">
+      <div class="sec-head"><span class="sec-num">2</span><h2 class="sec-title" data-i18n="a_h" data-en="A:">2. A:</h2></div>
+      <p class="body-text" data-i18n="a1" data-en="Memory is only background context,">Memory 只是背景信息，</p>
+      <p class="body-text" data-i18n="a2" data-en="not the live task-execution site.">不是任务执行现场。</p>
+      <p class="body-text" data-i18n="a3" data-en="Long tasks need a persistent,">长任务需要一个可持久化、</p>
+      <p class="body-text" data-i18n="a4" data-en="handoff-able workspace.">可 handoff 的工作区。</p>
+      <svg class="doodle" style="position:absolute;right:14px;bottom:10px" width="74" height="74" viewBox="0 0 100 100"><use href="#d-robot" width="100" height="100"/></svg>
+      <svg class="doodle" style="position:absolute;right:96px;top:16px" width="40" height="40" viewBox="0 0 100 100"><use href="#d-bulb" width="100" height="100"/></svg>
+    </section>
+  </div>
+
+  <!-- ROW: root cause / solution -->
+  <div class="row cause">
+    <section class="block blue">
+      <div class="sec-head"><span class="sec-num">3</span><h2 class="sec-title" data-i18n="rc_h" data-en="Root cause">3. 问题根源</h2><svg class="doodle" width="26" height="26" viewBox="0 0 40 40" style="color:#dba23f"><use href="#d-star" width="40" height="40"/></svg></div>
+      <ul class="checklist">
+        <li><svg class="doodle cbx" viewBox="0 0 40 40"><use href="#d-check" width="40" height="40"/></svg><span data-i18n="rc1" data-en="The goal hides in the chat log">目标藏在聊天记录里</span></li>
+        <li><svg class="doodle cbx" viewBox="0 0 40 40"><use href="#d-check" width="40" height="40"/></svg><span data-i18n="rc2" data-en="Decisions never hit the disk">决策没有落盘</span></li>
+        <li><svg class="doodle cbx" viewBox="0 0 40 40"><use href="#d-check" width="40" height="40"/></svg><span data-i18n="rc3" data-en="Many sessions fight over one repo">多个 session 抢同一个 repo</span></li>
+        <li><svg class="doodle cbx" viewBox="0 0 40 40"><use href="#d-check" width="40" height="40"/></svg><span data-i18n="rc4" data-en="Longer context drifts more easily">上下文越长越容易漂移</span></li>
+      </ul>
+      <svg class="doodle" style="position:absolute;right:-6px;bottom:-4px" width="160" height="58" viewBox="0 0 200 70"><use href="#d-waves" width="200" height="70"/></svg>
+    </section>
+
+    <section class="block amber">
+      <div class="sec-head"><span class="sec-num">4</span><h2 class="sec-title" data-i18n="sol_h" data-en="Solution">4. 解决方案</h2></div>
+      <p class="body-text" style="font-size:21px;margin-bottom:14px" data-i18n="sol_lead" data-en="Use a Task Workspace to move the task out of the repo root:">用 Task Workspace 把任务从 repo root 迁移出来：</p>
+      <div class="flowstack">
+        <div class="flowrow">
+          <div class="flow-card flow-home"><svg class="doodle ficon" viewBox="0 0 48 48" style="color:#c8501c"><use href="#ic-home" width="48" height="48"/></svg><span class="ftext"><span class="mono">repo root</span> <span data-i18n="f1" data-en="for exploration & capture">负责探索和 capture</span></span></div>
+          <svg class="doodle dash-link" width="38" height="20" viewBox="0 0 60 30"><line x1="2" y1="15" x2="56" y2="15" stroke="#9a7ec4" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/></svg>
+          <div class="annot" data-i18n="a_explore" data-en="explore&#10;collect&#10;record">探索&#10;收集&#10;记录</div>
+        </div>
+        <svg class="doodle" style="margin:-6px auto" width="22" height="26" viewBox="0 0 30 40"><use href="#d-adown" width="30" height="40"/></svg>
+        <div class="flowrow">
+          <div class="flow-card flow-folder"><svg class="doodle ficon" viewBox="0 0 100 80" style="color:#6fae63"><use href="#d-folder" width="100" height="80"/></svg><span class="ftext"><span class="mono">.task-workspace/tasks/&lt;task-id&gt;</span><br><span data-i18n="f2" data-en="for memory & handoff">负责记忆和 handoff</span></span></div>
+          <svg class="doodle dash-link" width="38" height="20" viewBox="0 0 60 30"><line x1="2" y1="15" x2="56" y2="15" stroke="#9a7ec4" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/></svg>
+          <div class="annot" data-i18n="a_mem" data-en="memory&#10;state&#10;decisions">记忆&#10;状态&#10;决策</div>
+        </div>
+        <svg class="doodle" style="margin:-6px auto" width="22" height="26" viewBox="0 0 30 40"><use href="#d-adown" width="30" height="40"/></svg>
+        <div class="flowrow">
+          <div class="flow-card flow-term"><svg class="doodle ficon" viewBox="0 0 48 48" style="color:#ffd9a8"><use href="#ic-term" width="48" height="48"/></svg><span class="ftext"><span class="mono">/tmp/task-workspace/...</span><br><span data-i18n="f3" data-en="for real code execution">负责真实代码执行</span></span></div>
+          <svg class="doodle dash-link" width="38" height="20" viewBox="0 0 60 30"><line x1="2" y1="15" x2="56" y2="15" stroke="#9a7ec4" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/></svg>
+          <div class="annot" data-i18n="a_exec" data-en="execute&#10;verify&#10;output">执行&#10;验证&#10;产出</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW: mechanism / payoff -->
+  <div class="row mech">
+    <section class="block purple">
+      <div class="sec-head"><span class="sec-num">5</span><h2 class="sec-title" data-i18n="mech_h" data-en="Core mechanism">5. 核心机制</h2><svg class="doodle" width="26" height="26" viewBox="0 0 40 40" style="color:#dba23f"><use href="#d-star" width="40" height="40"/></svg></div>
+      <ul class="iconlist">
+        <li><span class="micon"><svg class="doodle" width="26" height="26" viewBox="0 0 48 48"><use href="#ic-doc" width="48" height="48"/></svg></span><span class="mtext"><span class="mono">task.json</span> : <span data-i18n="m1" data-en="portable, committed & shared">portable, 可入库共享</span></span></li>
+        <li><span class="micon"><svg class="doodle" width="26" height="26" viewBox="0 0 48 48"><use href="#ic-gear" width="48" height="48"/></svg></span><span class="mtext"><span class="mono">local.json</span> : <span data-i18n="m2" data-en="machine-local, not committed">machine-local, 不入库</span></span></li>
+        <li><span class="micon"><svg class="doodle" width="26" height="26" viewBox="0 0 48 48"><use href="#ic-graph" width="48" height="48"/></svg></span><span class="mtext" data-i18n="m3" data-en="default git worktree, keeps clone fallback">default git worktree, 保留 clone fallback</span></li>
+        <li><span class="micon"><svg class="doodle" width="24" height="24" viewBox="0 0 48 48"><use href="#ic-md" width="48" height="48"/></svg></span><span class="mtext"><span data-i18n="m4" data-en="each task gets its own">每个 task 有自己的</span><br><span class="mono">AGENTS.md / CLAUDE.md</span></span></li>
+      </ul>
+    </section>
+
+    <section class="block rose payoff">
+      <div class="sec-head"><span class="sec-num">6</span><h2 class="sec-title" data-i18n="pay_h" data-en="Payoff">6. 效果</h2></div>
+      <ul class="iconlist">
+        <li><span class="micon"><svg class="doodle" width="30" height="30" viewBox="0 0 48 48" style="color:#df8b8b"><use href="#ic-cal" width="48" height="48"/></svg></span><span class="mtext" data-i18n="p1" data-en="Long tasks can run for days to weeks">长任务可以持续数天到数周</span></li>
+        <li><span class="micon"><svg class="doodle" width="30" height="30" viewBox="0 0 48 48" style="color:#df8b8b"><use href="#ic-target" width="48" height="48"/></svg></span><span class="mtext" data-i18n="p2" data-en="Goal, state & decisions stay stable">目标、状态、决策稳定</span></li>
+        <li><span class="micon"><svg class="doodle" width="30" height="30" viewBox="0 0 48 48" style="color:#df8b8b"><use href="#ic-people" width="48" height="48"/></svg></span><span class="mtext" data-i18n="p3" data-en="Parallel tasks are safer">多任务并行更安全</span></li>
+        <li><span class="micon"><svg class="doodle" width="30" height="30" viewBox="0 0 48 48" style="color:#df8b8b"><use href="#ic-robot" width="48" height="48"/></svg></span><span class="mtext" data-i18n="p4" data-en="AI just drives forward, no re-hunting context">AI 只负责推进，不反复找上下文</span></li>
+      </ul>
+      <svg class="doodle" style="position:absolute;right:18px;bottom:14px" width="92" height="92" viewBox="0 0 100 100"><use href="#d-rocket" width="100" height="100"/></svg>
+      <svg class="doodle" style="position:absolute;right:96px;top:12px" width="42" height="42" viewBox="0 0 100 100"><use href="#d-bulb" width="100" height="100"/></svg>
+    </section>
+  </div>
+
+  <!-- ROW: code -->
+  <div class="row code">
+    <section class="codewrap">
+      <span class="code-tab"><svg class="doodle" width="18" height="24" viewBox="0 0 30 40"><use href="#d-adown" width="30" height="40"/></svg><span data-i18n="c1_tab" data-en="Install the skill pack">安装技能包</span></span>
+<pre class="code-block blue">npx skills add <span class="cont">\</span>
+<span class="tok-url">https://github.com/joeeeeey/</span> <span class="cont">\</span>
+task-workspace.git</pre>
+      <svg class="doodle" style="position:absolute;right:-4px;bottom:-8px;color:#6299cf" width="44" height="44" viewBox="0 0 40 40"><use href="#d-star" width="40" height="40"/></svg>
+    </section>
+
+    <section class="codewrap">
+      <span class="code-tab green-tab"><svg class="doodle" width="18" height="24" viewBox="0 0 30 40" style="color:#6fae63"><use href="#d-adown" width="30" height="40"/></svg><span data-i18n="c2_tab" data-en="Start & capture context">启动并捕获上下文</span></span>
+<pre class="code-block green">python3 scripts/task_workspace.py <span class="cont">\</span>
+<span class="tok-flag">--repo .</span> start <span class="tok-flag">--capture-patch</span></pre>
+      <svg class="doodle" style="position:absolute;right:8px;bottom:-14px" width="48" height="48" viewBox="0 0 60 60"><use href="#d-check-big" width="60" height="60"/></svg>
+    </section>
+  </div>
+
+  <!-- RIBBON -->
+  <div class="ribbon">
+    <p class="rb-text"><span data-i18n="rb1" data-en="In one line: don't leave long tasks only in chat memory —">一句话总结：别把长任务只放进聊天记忆，</span><br><span data-i18n="rb2" data-en="turn them into a ">把它变成 repo 里的 </span><b class="hot">task workspace</b><span data-i18n="rb3" data-en=" inside the repo.">。</span></p>
+  </div>
+
+</div><!-- /poster -->
+
+<script src="../../templates/teaching-card/card.js"></script>
+</body>
+</html>

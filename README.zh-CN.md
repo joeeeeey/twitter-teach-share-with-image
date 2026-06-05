@@ -111,7 +111,18 @@ imagegen 的优势是风格自然、有传播感。
 
 HTML 的优势是稳定、可控、文字准确，适合长设计文档、README、架构说明、复杂步骤。
 
-后续如果你用 Claude Design 做出一套和 imagegen2 风格接近的 HTML design system，可以直接补进这个 skill 的 HTML 链路里。
+这个 repo 已经内置了一套由 Claude Design 基于 imagegen 参考图做出的 HTML teaching-card design system：
+
+```text
+templates/teaching-card/
+  card.html
+  card.css
+  card.js
+  DESIGN-NOTES.md
+  screenshots/
+```
+
+它的目标是保留手绘技术解释图的温暖质感，同时所有文字都是真实 DOM 文本，适合长文档、命令、URL、代码、表格等需要准确渲染的内容。
 
 ## 作为 AI Skill 安装
 
@@ -198,13 +209,20 @@ python3 scripts/prepare_x_post.py \
 
 ## HTML 卡片渲染
 
-仓库里有一个 HTML 渲染脚本：
+从内置 design system 创建一张卡：
+
+```bash
+python3 scripts/scaffold_teaching_card.py \
+  --output-dir /tmp/twitter-teach-share-demo/card
+```
+
+编辑生成的 `card.html` 后渲染：
 
 ```bash
 python3 scripts/render_html_card.py \
-  --html /tmp/twitter-teach-share-demo/card.html \
-  --output /tmp/twitter-teach-share-demo/card.png \
-  --width 1024
+  --html /tmp/twitter-teach-share-demo/card/card.html \
+  --output /tmp/twitter-teach-share-demo/final.png \
+  --lang zh
 ```
 
 它优先使用 Playwright。需要本地渲染时安装：
@@ -214,7 +232,7 @@ python3 -m pip install playwright
 python3 -m playwright install chromium
 ```
 
-这个 renderer 只负责稳定渲染，不负责设计风格。设计风格可以由 Claude Design 或其他设计 agent 生成，然后交给这个 skill 渲染和发布。
+renderer 默认只截 `#poster` 元素，不会把页面上的语言切换控件截进去。英文卡片用 `--lang en`。
 
 ## 目录结构
 
@@ -226,11 +244,15 @@ twitter-teach-share-with-image/
   scripts/
     prepare_x_post.py
     render_html_card.py
+    scaffold_teaching_card.py
+  templates/
+    teaching-card/
   references/
     design-handoff.md
     visual-strategy.md
   examples/
     task-workspace.md
+    task-workspace-card/
 ```
 
 ## 注意
@@ -238,4 +260,3 @@ twitter-teach-share-with-image/
 这不是自动刷帖 bot，而是一个技术表达 workflow skill。
 
 如果后续接 cookie/API 发帖，凭证必须放在 repo 外，并且公开发布前仍然要确认。
-

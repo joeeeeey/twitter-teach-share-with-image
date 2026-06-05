@@ -33,6 +33,23 @@ bottom takeaway
 
 HTML should trade painterly charm for correctness and readability.
 
+Use `templates/teaching-card/` as the default HTML design system. It was designed to match a warm hand-drawn imagegen explainer while preserving exact DOM text.
+
+Create a working copy:
+
+```bash
+python3 scripts/scaffold_teaching_card.py --output-dir /tmp/twitter-teach-share-demo/card
+```
+
+Render:
+
+```bash
+python3 scripts/render_html_card.py \
+  --html /tmp/twitter-teach-share-demo/card/card.html \
+  --output /tmp/twitter-teach-share-demo/final.png \
+  --lang zh
+```
+
 ## Hybrid Path
 
 For long content with a hand-drawn desired style:
@@ -41,4 +58,3 @@ For long content with a hand-drawn desired style:
 2. Review the HTML card visually.
 3. Use `scripts/render_html_card.py` to render.
 4. Publish the HTML-rendered card.
-
