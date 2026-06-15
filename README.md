@@ -168,6 +168,21 @@ The skill should:
 5. prepare the X composer flow,
 6. stop for your confirmation before publishing.
 
+## Optional Source Evidence
+
+When the post depends on live X/Twitter material, collect source evidence before
+drafting. Useful inputs include public post URLs, reply threads, screenshots,
+metrics exports, or scraper output.
+
+For X/Twitter-specific research, you can use a tool such as
+[TweetClaw](https://github.com/Xquik-dev/tweetclaw) to gather public tweets,
+replies, user context, media URLs, and metrics for review.
+
+Keep raw data outside the repo, cite only public links or summarized evidence in
+`publish-notes.md`, and never include private account data, cookies, or API keys.
+Source evidence should improve the hook, proof, and visual structure. It should
+not auto-score, schedule, or publish the post.
+
 ## Publishing Flow
 
 Browser publishing is intentionally semi-automated.
