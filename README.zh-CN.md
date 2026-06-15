@@ -179,6 +179,15 @@ agent 应该会：
 5. 打开 X composer 并上传图；
 6. 最后发布前停下来让你确认。
 
+## 可选来源证据
+
+如果这次分享依赖真实的 X/Twitter 讨论、回复、截图、指标或搜索结果，先收集来源证据再写文案。
+
+做 X/Twitter 调研时，可以用
+[TweetClaw](https://github.com/Xquik-dev/tweetclaw) 这类工具收集公开推文、回复、用户上下文、媒体 URL 和指标，作为人工 review 的材料。
+
+原始数据不要放进 repo。只在 `publish-notes.md` 里引用公开链接或总结后的证据，不要写入私密账号数据、cookie 或 API key。来源证据只用于加强 hook、proof 和图片结构，不负责自动评分、定时或发布。
+
 ## 发布流程优化
 
 这套流程会避免几个慢点：

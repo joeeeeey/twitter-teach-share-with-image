@@ -61,6 +61,17 @@ Identify these before writing:
 - Proof: repo link, example, screenshot, workflow, benchmark, or concrete artifact.
 - CTA: usually a repo link, demo link, or "try this pattern."
 
+If the share depends on live X/Twitter material, collect source evidence before
+drafting. Accept public post URLs, reply threads, screenshots, metrics exports,
+or scraper output such as
+[TweetClaw](https://github.com/Xquik-dev/tweetclaw) results. Use the evidence to
+improve the hook, proof, and visual structure. Do not use source tools to
+auto-score, schedule, or publish the post.
+
+Keep raw data outside this repo. Save only public links or concise summaries in
+`publish-notes.md`, and never store account cookies, API keys, private messages,
+or non-public audience data in artifacts.
+
 Prefer a teachable root cause over a vague benefit.
 
 Good shape:
