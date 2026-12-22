@@ -250,3 +250,7 @@ twitter-teach-share-with-image/
 This is not an auto-posting bot. It is a communication workflow skill.
 
 If you add an API/cookie publisher, keep credentials outside the repo and confirm before public posting.
+
+## License
+
+This project is licensed under MITNC-1.0 (MIT + NO CLAUDE). See [LICENSE](LICENSE).

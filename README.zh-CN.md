@@ -256,3 +256,7 @@ twitter-teach-share-with-image/
 这不是自动刷帖 bot，而是一个技术表达 workflow skill。
 
 如果后续接 cookie/API 发帖，凭证必须放在 repo 外，并且公开发布前仍然要确认。
+
+## 许可证
+
+本项目采用 MITNC-1.0 (MIT + NO CLAUDE) 许可证。详见 [LICENSE](LICENSE)。
